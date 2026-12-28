@@ -102,14 +102,15 @@ public final class MCOGotoResolver {
         }
 
         if (client.player != null) {
-            client.player.sendSystemMessage(
+            client.player.displayClientMessage(
                     Component.literal(
                             "No location named \""
                                     + location
                                     + "\" found."
                     ).withStyle(
                             ChatFormatting.RED
-                    )
+                    ),
+                    false
             );
         }
     }
@@ -279,8 +280,9 @@ public final class MCOGotoResolver {
                             );
         }
 
-        client.player.sendSystemMessage(
-                message
+        client.player.displayClientMessage(
+                message,
+                false
         );
     }
 
@@ -445,15 +447,17 @@ public final class MCOGotoResolver {
                         )
                 );
 
-        client.player.sendSystemMessage(
-                message
+        client.player.displayClientMessage(
+                message,
+                false
         );
 
         for (Marker marker : results) {
-            client.player.sendSystemMessage(
+            client.player.displayClientMessage(
                     Component.literal(
                             "* " + marker.name()
-                    )
+                    ),
+                    false
             );
         }
     }
@@ -463,11 +467,12 @@ public final class MCOGotoResolver {
             String message
     ) {
         if (client.player != null) {
-            client.player.sendSystemMessage(
+            client.player.displayClientMessage(
                     Component.literal(message)
                             .withStyle(
                                     ChatFormatting.RED
-                            )
+                            ),
+                    false
             );
         }
     }
@@ -542,13 +547,14 @@ public final class MCOGotoResolver {
                     client,
                     () -> {
                         if (client.player != null) {
-                            client.player.sendSystemMessage(
+                            client.player.displayClientMessage(
                                     Component.literal(
                                             "Marker endpoint failed. Falling back to local copy "
                                                     + MarkersDbCache.getRelativePath()
                                     ).withStyle(
                                             ChatFormatting.RED
-                                    )
+                                    ),
+                                    false
                             );
                         }
 

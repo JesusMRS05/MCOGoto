@@ -53,7 +53,7 @@ public abstract class MCOGotoCommandMixin {
 			);
 
 			if (client.player != null) {
-				client.player.sendSystemMessage(message);
+				client.player.displayClientMessage(message, false);
 			}
 
 			ci.cancel();
@@ -88,8 +88,9 @@ public abstract class MCOGotoCommandMixin {
 		);
 
 		if (client.player != null) {
-			client.player.sendSystemMessage(
-					message
+			client.player.displayClientMessage(
+					message,
+					false
 			);
 		}
 	}

@@ -8,9 +8,9 @@ public final class MCOGotoModMenu implements ModMenuApi {
 
     @Override
     public ConfigScreenFactory<?> getModConfigScreenFactory() {
-        return previousScreen ->
-                new MCOGotoConfigScreen(
-                        previousScreen,
+        return parentScreen ->
+                MCOGotoConfigScreen.create(
+                        parentScreen,
                         MCOGotoClient.getConfig()
                 );
     }
