@@ -374,10 +374,9 @@ public final class MCOGotoResolver {
                                 try {
                                     style =
                                             style.withClickEvent(
-                                                    new ClickEvent.OpenUrl(
-                                                            URI.create(
-                                                                    marker.wikiUrl()
-                                                            )
+                                                    new ClickEvent(
+                                                            ClickEvent.Action.OPEN_URL,
+                                                            marker.wikiUrl()
                                                     )
                                             );
 
@@ -409,7 +408,8 @@ public final class MCOGotoResolver {
 
                                     style =
                                             style.withHoverEvent(
-                                                    new HoverEvent.ShowText(
+                                                    new HoverEvent(
+                                                            HoverEvent.Action.SHOW_TEXT,
                                                             hover
                                                     )
                                             );
