@@ -4,7 +4,7 @@ import com.github.jesusmrs05.client.config.MCOGotoConfig;
 import com.github.jesusmrs05.client.markers.MCOGotoResolver;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
-import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -27,7 +27,7 @@ public final class MCOGotoClient
         ClientCommandRegistrationCallback.EVENT.register(
                 (dispatcher, registryAccess) ->
                         dispatcher.register(
-                                ClientCommands.literal("goto")
+                                ClientCommandManager.literal("goto")
                                         .executes(context -> {
                                             context.getSource().sendFeedback(
                                                     Component.literal(
@@ -37,14 +37,14 @@ public final class MCOGotoClient
                                             return 1;
                                         })
                                         .then(
-                                                ClientCommands.argument(
-                                                        "location",
+                                                ClientCommandManager.argument(
+                                                        "location|random",
                                                         StringArgumentType.greedyString()
                                                 ).executes(context -> {
                                                     String location =
                                                             StringArgumentType.getString(
                                                                     context,
-                                                                    "location"
+                                                                    "location|random"
                                                             );
 
                                                     Minecraft client =

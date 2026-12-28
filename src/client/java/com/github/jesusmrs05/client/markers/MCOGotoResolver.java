@@ -1,3 +1,4 @@
+
 package com.github.jesusmrs05.client.markers;
 
 import com.github.jesusmrs05.client.config.MCOGotoConfig;
@@ -177,9 +178,9 @@ public final class MCOGotoResolver {
                                     + "\" found."
                     ).withStyle(
                             ChatFormatting.RED
-                    ),
-                    false
-            );
+                    )
+            ,
+                    false);
         }
     }
 
@@ -348,10 +349,8 @@ public final class MCOGotoResolver {
                             );
         }
 
-        client.player.displayClientMessage(
-                message,
-                false
-        );
+        client.player.displayClientMessage(message,
+                false);
     }
 
     private static Component createLocationComponent(
@@ -515,18 +514,16 @@ public final class MCOGotoResolver {
                         )
                 );
 
-        client.player.displayClientMessage(
-                message,
-                false
-        );
+        client.player.displayClientMessage(message,
+                false);
 
         for (Marker marker : results) {
             client.player.displayClientMessage(
                     Component.literal(
                             "* " + marker.name()
-                    ),
-                    false
-            );
+                    )
+            ,
+                    false);
         }
     }
 
@@ -539,9 +536,9 @@ public final class MCOGotoResolver {
                     Component.literal(message)
                             .withStyle(
                                     ChatFormatting.RED
-                            ),
-                    false
-            );
+                            )
+            ,
+                    false);
         }
     }
 
@@ -614,14 +611,15 @@ public final class MCOGotoResolver {
                     client,
                     () -> {
                         if (client.player != null) {
-                            client.player.sendSystemMessage(
+                            client.player.displayClientMessage(
                                     Component.literal(
                                             "Marker endpoint failed. Falling back to local copy "
                                                     + MarkersDbCache.getRelativePath()
                                     ).withStyle(
                                             ChatFormatting.RED
                                     )
-                            );
+                            ,
+                                    false);
                         }
 
                         handleRandomResults(
@@ -696,9 +694,9 @@ public final class MCOGotoResolver {
                                                     + MarkersDbCache.getRelativePath()
                                     ).withStyle(
                                             ChatFormatting.RED
-                                    ),
-                                    false
-                            );
+                                    )
+                            ,
+                                    false);
                         }
 
                         handleResults(
