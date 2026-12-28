@@ -1,19 +1,76 @@
 package com.github.jesusmrs05.client;
 
 import com.github.jesusmrs05.client.config.MCOGotoConfig;
+import com.github.jesusmrs05.client.markers.MCOGotoResolver;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
+import com.mojang.brigadier.arguments.StringArgumentType;
 
 public final class MCOGotoClient
-		implements ClientModInitializer {
+        implements ClientModInitializer {
 
-	private static MCOGotoConfig config;
+    private static MCOGotoConfig config;
 
-	@Override
-	public void onInitializeClient() {
-		config = MCOGotoConfig.load();
-	}
+    @Override
+    public void onInitializeClient() {
+        config = MCOGotoConfig.load();
 
-	public static MCOGotoConfig getConfig() {
-		return config;
-	}
+        if (config != null && config.isEnabled()) {
+            registerCommands();
+        }
+    }
+
+    private void registerCommands() {
+        ClientCommandRegistrationCallback.EVENT.register(
+                (dispatcher, registryAccess) ->
+                        dispatcher.register(
+                                ClientCommands.literal("goto")
+                                        .executes(context -> {
+                                            context.getSource().sendFeedback(
+                                                    Component.literal(
+                                                            "MCO Goto (unofficial) is ENABLED"
+                                                    )
+                                            );
+                                            return 1;
+                                        })
+                                        .then(
+                                                ClientCommands.argument(
+                                                        "location",
+                                                        StringArgumentType.greedyString()
+                                                ).executes(context -> {
+                                                    String location =
+                                                            StringArgumentType.getString(
+                                                                    context,
+                                                                    "location"
+                                                            );
+
+                                                    Minecraft client =
+                                                            Minecraft.getInstance();
+
+                                                    if (location.equals("random")) {
+                                                        MCOGotoResolver.resolveRandom(
+                                                                client,
+                                                                config
+                                                        );
+                                                    } else {
+                                                        MCOGotoResolver.resolve(
+                                                                client,
+                                                                config,
+                                                                location
+                                                        );
+                                                    }
+
+                                                    return 1;
+                                                })
+                                        )
+                        )
+        );
+    }
+
+    public static MCOGotoConfig getConfig() {
+        return config;
+    }
 }
