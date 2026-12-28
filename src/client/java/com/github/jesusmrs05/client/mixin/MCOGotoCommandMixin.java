@@ -1,3 +1,4 @@
+
 package com.github.jesusmrs05.client.mixin;
 
 import com.github.jesusmrs05.client.MCOGotoClient;
@@ -53,7 +54,7 @@ public abstract class MCOGotoCommandMixin {
 			);
 
 			if (client.player != null) {
-				client.player.displayClientMessage(message, false);
+				client.player.sendSystemMessage(message);
 			}
 
 			ci.cancel();
@@ -88,10 +89,7 @@ public abstract class MCOGotoCommandMixin {
 		);
 
 		if (client.player != null) {
-			client.player.displayClientMessage(
-					message,
-					false
-			);
+			client.player.sendSystemMessage(message);
 		}
 	}
 
