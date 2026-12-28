@@ -66,6 +66,74 @@ public final class MCOGotoResolver {
                 );
     }
 
+    public static void resolveRandom(
+            Minecraft client,
+            MCOGotoConfig config
+    ) {
+        MarkersDbFetcher.fetch(config)
+                .thenApply(
+                        source -> {
+                            List<Marker> markers =
+                                    MarkersDbParser.parse(
+                                            source,
+                                            config
+                                    );
+
+                            try {
+                                MarkersDbCache.save(source);
+                            } catch (Exception exception) {
+                                // Failure to update the cache must not
+                                // prevent using the freshly downloaded data.
+                            }
+
+                            return markers;
+                        }
+                )
+                .thenAccept(
+                        markers ->
+                                runOnClientThread(
+                                        client,
+                                        () -> handleRandomResults(
+                                                client,
+                                                config,
+                                                markers
+                                        )
+                                )
+                )
+                .exceptionally(
+                        throwable -> {
+                            return tryLocalFallbackRandom(
+                                    client,
+                                    config,
+                                    throwable
+                            );
+                        }
+                );
+    }
+
+    private static void handleRandomResults(
+            Minecraft client,
+            MCOGotoConfig config,
+            List<Marker> markers
+    ) {
+        Marker marker =
+                MarkerRandomChooser.choose(markers);
+
+        if (marker == null) {
+            sendError(
+                    client,
+                    "No markers are available to choose from."
+            );
+            return;
+        }
+
+        teleport(
+                client,
+                config,
+                marker
+        );
+    }
+
     private static void handleResults(
             Minecraft client,
             MCOGotoConfig config,
@@ -492,6 +560,81 @@ public final class MCOGotoResolver {
                 ? message
                 : cause.getClass()
                 .getSimpleName();
+    }
+
+    private static Void tryLocalFallbackRandom(
+            Minecraft client,
+            MCOGotoConfig config,
+            Throwable endpointFailure
+    ) {
+        String endpointError =
+                "Failed to load locations: "
+                        + getMessage(endpointFailure);
+
+        runOnClientThread(
+                client,
+                () -> sendError(
+                        client,
+                        endpointError
+                )
+        );
+
+        if (!MarkersDbCache.exists()) {
+            runOnClientThread(
+                    client,
+                    () -> sendError(
+                            client,
+                            "No local copy of the marker database was found at "
+                                    + MarkersDbCache.getRelativePath()
+                    )
+            );
+
+            return null;
+        }
+
+        try {
+            String source =
+                    MarkersDbCache.read();
+
+            List<Marker> markers =
+                    MarkersDbParser.parse(
+                            source,
+                            config
+                    );
+
+            runOnClientThread(
+                    client,
+                    () -> {
+                        if (client.player != null) {
+                            client.player.sendSystemMessage(
+                                    Component.literal(
+                                            "Marker endpoint failed. Falling back to local copy "
+                                                    + MarkersDbCache.getRelativePath()
+                                    ).withStyle(
+                                            ChatFormatting.RED
+                                    )
+                            );
+                        }
+
+                        handleRandomResults(
+                                client,
+                                config,
+                                markers
+                        );
+                    }
+            );
+
+        } catch (Exception cacheFailure) {
+            runOnClientThread(
+                    client,
+                    () -> sendError(
+                            client,
+                            "Local copy of the marker database could not be loaded."
+                    )
+            );
+        }
+
+        return null;
     }
 
     private static Void tryLocalFallback(

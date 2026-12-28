@@ -64,7 +64,12 @@ public abstract class MCOGotoCommandMixin {
 							? command.substring(5).trim()
 							: "";
 
-			if (!location.isEmpty()) {
+			if (location.equals("random")) {
+				MCOGotoResolver.resolveRandom(
+						client,
+						config
+				);
+			} else if (!location.isEmpty()) {
 				MCOGotoResolver.resolve(
 						client,
 						config,
