@@ -255,7 +255,7 @@ public final class MarkersDbParser {
         }
 
         String url =
-                matcher.group(1);
+                matcher.group(1).replace(" ", "_");
 
         if (url.startsWith("/")) {
             return "https://minecraftonline.com" + url;
