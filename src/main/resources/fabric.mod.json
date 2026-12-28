@@ -40,7 +40,6 @@
     "yet_another_config_lib_v3": ">=3.8.2"
   },
   "recommends": {
-    "malilib": "*",
     "modmenu": "*"
   }
 }
