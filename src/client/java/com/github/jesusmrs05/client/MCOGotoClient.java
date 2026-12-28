@@ -38,13 +38,13 @@ public final class MCOGotoClient
                                         })
                                         .then(
                                                 ClientCommands.argument(
-                                                        "location",
+                                                        "location|random",
                                                         StringArgumentType.greedyString()
                                                 ).executes(context -> {
                                                     String location =
                                                             StringArgumentType.getString(
                                                                     context,
-                                                                    "location"
+                                                                    "location|random"
                                                             );
 
                                                     Minecraft client =
